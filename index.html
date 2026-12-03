@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İslam Hukuk Usulü — Yunus Apaydın Çalışma Arayüzü</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --text: #1c1b18;
+      --muted: #5c584f;
+      --border: #ddd7c8;
+      --accent: #1e4d3b;
+      --accent-soft: #e3efe9;
+      --warn-bg: #fdf3e3;
+      --warn-text: #7c4a0a;
+      --shadow: 0 4px 18px rgba(28, 27, 24, 0.06);
+    }
+
+    [data-theme="night"] {
+      --bg: #111413;
+      --surface: #191e1c;
+      --surface-alt: #222926;
+      --text: #eceae4;
+      --muted: #a6a297;
+      --border: #2e3733;
+      --accent: #58b38c;
+      --accent-soft: #1d332a;
+      --warn-bg: #2e2414;
+      --warn-text: #f3bd6b;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    button:hover, .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active, .theme-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="night"] .tab-btn.active,
+    [data-theme="night"] .theme-btn {
+      color: #0e1411;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    section.panel {
+      display: none;
+    }
+
+    section.panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin: 12px 0 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .template-box {
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .badge.missing {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* Mind Map */
+    .mindmap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mm-root {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    [data-theme="night"] .mm-root {
+      color: #0e1411;
+    }
+
+    .mm-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .mm-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .mm-node strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>İslam Hukuk Usulü — Prof. Dr. H. Yunus Apaydın</h1>
+      <p>Okuma Sırası Şablonları, Terimler, Konu Anlatımı, Zihin Haritası ve Tablolar</p>
+    </div>
+    <div class="controls">
+      <button class="tab-btn active" data-tab="toc">İçerik Tablosu</button>
+      <button class="tab-btn" data-tab="templates">Şablonlar</button>
+      <button class="tab-btn" data-tab="terms">Terim Açıklamaları</button>
+      <button class="tab-btn" data-tab="lessons">Konu Anlatımı</button>
+      <button class="tab-btn" data-tab="mindmap">Zihin Haritası</button>
+      <button class="tab-btn" data-tab="tables">Karşılaştırma Tabloları</button>
+      <button class="theme-btn" id="themeToggle" aria-label="Gece ve Gündüz Modu">Gece Modu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. İÇERİK TABLOSU -->
+    <section id="toc" class="panel active">
+      <div class="card">
+        <h2>Okuma Sırası ve İçerik Tablosu</h2>
+        <p>Kullanıcının belirlediği okuma sıralarına göre bölümler, kitap sayfa aralıkları ve mevcut sayfa durumları:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Okuma Grubu</th>
+              <th>Sayfa Aralığı &amp; Kapsam</th>
+              <th>Eserdeki Ana Konu</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1.1</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 13–52 ("c) Haber-i vâhid"e kadar)</td>
+              <td>Ön Söz, Giriş (Tanım, İşlev, Tedvin/Metotlar), Kitab ve Sünnet (Mütevatir, Meşhur)</td>
+              <td><span class="badge">Mevcut</span></td>
+            </tr>
+            <tr>
+              <td>1.2</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 66–69 (İcmâ tanımının sonuna kadar)</td>
+              <td>İcmâ Fikrinin Doğuşu ve Tanımı</td>
+              <td><span class="badge">Mevcut</span></td>
+            </tr>
+            <tr>
+              <td>1.3</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 78–86</td>
+              <td>Mülhak Deliller (Önceki Şeriatler, Sahâbî Sözü, Medine Ehlinin Ameli) &amp; Ta'lil Giriş</td>
+              <td><span class="badge">Mevcut</span></td>
+            </tr>
+            <tr>
+              <td>1.4</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 86–92 (Kıyasın tanımı sonuna kadar)</td>
+              <td>Nassların Ta'lili Problemi, Kıyasın Mahiyeti ve Tanımı</td>
+              <td><span class="badge">Mevcut</span></td>
+            </tr>
+            <tr>
+              <td>1.5</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 113–114 (İstihsan umumi tasvir)</td>
+              <td>İstihsanın Sözlük Anlamı, Tanımı ve Mahiyeti</td>
+              <td><span class="badge">Mevcut</span></td>
+            </tr>
+            <tr>
+              <td>1.6</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 122 (Istıslah tanımı)</td>
+              <td>Istıslah / Maslahat Tanımı</td>
+              <td><span class="badge missing">Ek Sayfada Yok</span></td>
+            </tr>
+            <tr>
+              <td>1.7</td>
+              <td>Okuma Sırası - 1</td>
+              <td>s. 129–131</td>
+              <td>Istıshâb</td>
+              <td><span class="badge missing">Ek Sayfada Yok</span></td>
+            </tr>
+            <tr>
+              <td>2.1–2.2</td>
+              <td>Okuma Sırası - 2</td>
+              <td>s. 207–214 ve s. 219–229</td>
+              <td>Lafzî Mebhasler (Hâss, Âmm vb.)</td>
+              <td><span class="badge missing">Ek Sayfada Yok</span></td>
+            </tr>
+            <tr>
+              <td>3.1</td>
+              <td>Okuma Sırası - 3</td>
+              <td>s. 229–240</td>
+              <td>Lafzî Mebhasler Devamı</td>
+              <td><span class="badge missing">Ek Sayfada Yok</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. ŞABLONLAR -->
+    <section id="templates" class="panel">
+      <div class="card">
+        <h2>Çalışma Şablonları</h2>
+        <div class="grid-2">
+          <div class="template-box">
+            <span class="badge">Şablon 1: Delil / Kaynak Kartı</span>
+            <h3>[Delil Adı]</h3>
+            <ul>
+              <li><strong>Kategori:</strong> Aslî Delil / Mülhak Delil / Yöntem Mahiyetli Delil</li>
+              <li><strong>Tanım ve Mahiyet:</strong> [Kavramın sözlük ve terim anlamı]</li>
+              <li><strong>Bilgi Değeri &amp; Hücceti:</strong> [Yakîn / İlmü't-tuma'nîne / Zann-ı gâlib]</li>
+              <li><strong>Temel Örnek &amp; Ekol Yaklaşımı:</strong> [Hanefî ve diğer ekollerin farkı]</li>
+            </ul>
+          </div>
+
+          <div class="template-box">
+            <span class="badge">Şablon 2: Yöntem / İstinbat Kartı</span>
+            <h3>[Yöntem Adı — Örn: Kıyas / İstihsan]</h3>
+            <ul>
+              <li><strong>İşlevi:</strong> Yeni hüküm uydurma değil, mevcut/makul anlam ve hükmün ortaya çıkarılması</li>
+              <li><strong>Dayanak / Gerekçe:</strong> [Nass, icmâ, zaruret, hafî kıyas veya illet]</li>
+              <li><strong>Sınır / Şartlar:</strong> [Taabbüdîlik, nassın hükmünü değiştirmeme vb.]</li>
+              <li><strong>Klasik Örnek:</strong> [Metindeki somut fıkhî uygulama]</li>
+            </ul>
+          </div>
+
+          <div class="template-box">
+            <span class="badge">Şablon 3: Usul Metodu Kartı</span>
+            <h3>[Fukahâ / Mütekellimûn Metodu]</h3>
+            <ul>
+              <li><strong>Diğer Adı:</strong> Tarîkatu'l-Hanefiyye / Tarîkatu'ş-Şâfiiyye</li>
+              <li><strong>Temel Yaklaşım:</strong> Fıkhî meselelerden kurala ulaşma / Soyut ve nazarî ilke kurma</li>
+              <li><strong>Öne Çıkan Eserler:</strong> Cessâs <em>el-Fusûl</em>, Debûsî <em>Takvîmu'l-edille</em> / Kâdî Abdülcebbâr <em>el-Umde</em>, Gazzâlî <em>el-Mustasfâ</em></li>
+            </ul>
+          </div>
+
+          <div class="template-box">
+            <span class="badge">Şablon 4: Okuma Notu Özeti</span>
+            <h3>[Sayfa Aralığı]</h3>
+            <ul>
+              <li><strong>Ana Fikir:</strong> Yazarın temel vurgusu ve sahih anlamın temellendirilmesi boyutu</li>
+              <li><strong>Dikkat Edilecek Ayrım:</strong> Benzer görünen kavramların teknik farkı</li>
+              <li><strong>Sonraki Okumaya Bırakılan Kısım:</strong> Okuma sırasındaki not uyarıları</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TERİM AÇIKLAMALARI -->
+    <section id="terms" class="panel">
+      <div class="card">
+        <h2>Terim Açıklamaları Sözlüğü</h2>
+        <input type="text" id="termSearch" class="search-input" placeholder="Terim ara (ör. Asl, İstinbat, Tevâtür, İcmâ, Ta'lil, İstihsan)..." />
+        <div id="termsList" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. KONU ANLATIMI -->
+    <section id="lessons" class="panel">
+      <div class="card">
+        <h2>Konu Anlatımı (Mevcut Sayfalar Kapsamında)</h2>
+
+        <h3>1. Fıkıh Usulünün Tanımı, İşlevi ve Tedvini (s. 13–34)</h3>
+        <p>Yunus Apaydın, fıkıh usulünün temel işlevinin yalnızca yeni hüküm üretmek değil, Hz. Peygamber'den intikal eden <strong>sahih anlamın geriye dönük temellendirilmesi</strong> ve tahriften korunması olduğunu vurgular. Fıkıh usulü iki metotla tedvin edilmiştir: fıkhî meselelerle iç içe ilerleyen <strong>fukahâ metodu</strong> (Hanefîler) ve daha soyut/nazarî akıl yürütmeye dayanan <strong>mütekellimûn metodu</strong>. İbnü's-Sââtî'nin <em>Bedîu'n-nizâm</em>'ı ve Sadruşşerîa'nın <em>et-Tenkîh</em>'i iki geleneği birleştiren karma yaklaşımın örnekleri olarak anılır.</p>
+
+        <h3>2. Aslî Deliller: Kitab ve Sünnet (s. 37–52)</h3>
+        <ul>
+          <li><strong>Kitab (Kur'an):</strong> Yaklaşık 23 yılda inmiş, mushafın iki kapağı arasında mütevatir yolla nakledilmiş Arapça ilahî kelamdır. Sistematik kanun kitabı olmaktan ziyade hidayet rehberidir; ahkâm ayetleri yaklaşık 500 civarındadır ve şeriatın gayesi can, akıl, mal, nesil ve dini korumaktır.</li>
+          <li><strong>Sünnet:</strong> Vahy-i gayr-i metlüv / bâtın vahiy kapsamında değerlendirilen, Hz. Peygamber'in söz, fiil ve takrirleridir. Rivayet yönüyle <strong>mütevatir</strong> (ilm-i yakîn ifade eder) ve <strong>meşhur</strong> (sahâbede âhâd olup sonraki iki nesilde yaygınlaşan; ilmü't-tuma'nîne ifade eder) olarak ayrılır.</li>
+        </ul>
+
+        <h3>3. İcmâ Fikrinin Doğuşu ve Tanımı (s. 66–69)</h3>
+        <p>Hz. Peygamber'in vefatıyla ortaya çıkan teşrîî ve siyasî otorite boşluğunda sahâbe şûrâsıyla başlayan süreç, sonraki nesillerde ümmet müçtehitlerinin görüş birliği anlamında icmâ teorisine dönüşmüştür. İcmâ, Hz. Peygamber'den sonraki bir dönemde müçtehitlerin şer'î bir hüküm hakkındaki kanaatlerinin aynı noktada toplanmasıdır; yalnızca şer'î amelî hükümlere konu olur (hissî ve aklî konular icmânın teknik alanına girmez).</p>
+
+        <h3>4. Mülhak Deliller (s. 78–85)</h3>
+        <p>Bağımsız kaynak değil, aslî delillerin uzantısı kabul edilen üç alandır: <strong>Önceki Şeriatler</strong> (Kur'an ve Sünnette reddedilmemiş/neshedilmemiş hükümlerin geçerliliği), <strong>Sahâbî Sözü</strong> (icmâ, ihtilaf, sükûtî icmâ ve ferdi sahâbî görüşü ayrımı) ve <strong>Medine Ehlinin Ameli</strong> (İmam Mâlik'in hicret yurdundaki uygulamaya verdiği değer).</p>
+
+        <h3>5. Nassların Ta'lili, Kıyas ve İstihsan (s. 86–118)</h3>
+        <ul>
+          <li><strong>Ta'lil:</strong> Hükümlerin akılla kavranabilir bir gerekçesinin (illet) bulunup bulunmamasıdır. İbadetlerde <em>taabbüd</em>, muâmelâtta <em>ta'lil</em> esastır.</li>
+          <li><strong>Kıyas:</strong> Hükmü ispat etmez, var olan hükmü açığa çıkarır (<em>ızhâr</em>). <em>Asıl</em>, <em>fer'</em>, <em>illet</em> ve <em>hüküm</em> olmak üzere dört rüknü; aslın hükmünün mahsus olmaması, kıyas yolundan ayrılmış olmaması ve tağyir (değişiklik) bulunmaması gibi şartları vardır. İllet <em>bâis</em>, <em>muarrif</em> veya <em>müessir</em> olarak açıklanır; <em>münasip</em>, <em>zâhir</em>, <em>munzabıt</em> ve (tartışmalı olarak) <em>müteaddî / kâsır olmaması</em> şartları aranır.</li>
+          <li><strong>İstihsan:</strong> Zorluğun bırakılıp kolaylığın alınması veya daha kuvvetli bir gerekçeyle zâhir kıyastan vazgeçilmesidir. <em>Nass</em>, <em>icmâ</em>, <em>zaruret</em> ve <em>hafî kıyas</em> sebepleriyle yapılır (örneğin unutarak yeme/içmede orucun bozulmaması, selem, ıstısnâ', icâre ve kuyuların temizliği).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. ZİHİN HARİTASI -->
+    <section id="mindmap" class="panel">
+      <div class="card">
+        <h2>Zihin Haritası</h2>
+        <div class="mindmap">
+          <div class="mm-root">İSLAM HUKUK USULÜ (YUNUS APAYDIN — MEVCUT SAYFALAR)</div>
+          <div class="mm-branches">
+            <div class="mm-node">
+              <strong>Giriş &amp; Metodoloji</strong>
+              <ul>
+                <li>Sahih anlamın geriye dönük temellendirilmesi</li>
+                <li>Tafsîlî &amp; İcmâlî tanım</li>
+                <li>Fukahâ vs. Mütekellimûn metodu</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <strong>Aslî Deliller</strong>
+              <ul>
+                <li>Kitab (Mütevatir, Arapça, 5 temel değer)</li>
+                <li>Sünnet (Kavlî, Fiilî, Takrîrî)</li>
+                <li>Mütevatir &amp; Meşhur Sünnet</li>
+                <li>İcmâ (Doğuşu ve tanımı)</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <strong>Mülhak Deliller</strong>
+              <ul>
+                <li>Önceki Şeriatler (Din vs. Şeriat)</li>
+                <li>Sahâbî Sözü</li>
+                <li>Medine Ehlinin Ameli</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <strong>Yöntem Mahiyetli Deliller</strong>
+              <ul>
+                <li>Nassların Ta'lili (Taabbüd / Ta'lil)</li>
+                <li>Kıyas (Rükünler, Şartlar, İllet)</li>
+                <li>İstihsan (Nass, İcmâ, Zaruret, Hafî Kıyas)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KARŞILAŞTIRMA TABLOLARI -->
+    <section id="tables" class="panel">
+      <div class="card">
+        <h2>Karşılaştırma Tabloları</h2>
+
+        <h3>Tablo 1: Mütevatir ve Meşhur Sünnet</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Özellik</th>
+              <th>Mütevatir Sünnet</th>
+              <th>Meşhur Sünnet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nakil Yapısı</td>
+              <td>Her tabakada yalan üzere birleşmeleri âdeten imkânsız topluluk</td>
+              <td>Sahâbe asrında âhâd, sonraki iki nesilde yaygınlık kazanan haber</td>
+            </tr>
+            <tr>
+              <td>Bilgi Değeri</td>
+              <td>İlm-i yakîn (kesin bilgi)</td>
+              <td>İlmü't-tuma'nîne (kesine yakın kanaat)</td>
+            </tr>
+            <tr>
+              <td>İnkârın Hükmü</td>
+              <td>Küfrü gerektirir</td>
+              <td>Cumhura göre küfür değil, dalâlet (sapıklık) sayılır</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Tablo 2: İlletin Mahiyeti ve Şartları</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Boyut</th>
+              <th>İçerik ve Açıklama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mahiyet Yaklaşımları</td>
+              <td><strong>Bâis:</strong> Hükme sevk eden amaç/hikmet · <strong>Muarrif:</strong> Hükmü gösteren alamet · <strong>Müessir:</strong> Etki/sebep-sonuç ilişkisi</td>
+            </tr>
+            <tr>
+              <td>Temel Şartlar</td>
+              <td><strong>Münasip:</strong> Menfaat celbi / mefsedet defi · <strong>Zâhir:</strong> Açık/belirgin · <strong>Munzabıt:</strong> Objektif ve ölçülebilir · <strong>Kâsır Olmama:</strong> Ta'diye edilebilme (Hanefîlere göre)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const terms = [
+      { term: "Asl", def: "Ana madde/öz; ilke/kural; veya delil anlamlarına gelir. Kıyasta üzerine hüküm bina edilen temel (makîsun aleyh) demektir." },
+      { term: "Fıkıh", def: "Sözlükte bilmek/anlamak; terimde şer'î amelî/fer'î hükümleri tafsîlî delillerinden hareketle bilmektir." },
+      { term: "İstinbat", def: "Sözlükte kuyudan su çıkarmak; terimde naslarda açıkça düzenlenmemiş meselenin hükmünü içtihatla çıkarmaktır." },
+      { term: "Tevâtür", def: "Yalan üzerine anlaşmaları âdeten düşünülemeyecek kalabalık toplulukların kesintisiz naklidir; yakîn ifade eder." },
+      { term: "İlmü't-Tuma'nîne", def: "Meşhur haber ve benzeri delillerin sağladığı, kalbin yatkınlık duyduğu kesine yakın kanaattir." },
+      { term: "İcmâ", def: "Hz. Peygamber'den sonraki bir dönemde müçtehitlerin şer'î bir hüküm hakkındaki kanaatlerinin aynı noktada toplanmasıdır." },
+      { term: "Taabbüd", def: "Hükmün konuluş gerekçesini araştırmadan, kulun teslimiyetle hükmün gereğini yerine getirmesidir." },
+      { term: "Kıyas", def: "Ortak illet sebebiyle asıldaki hükmü fer'de açığa çıkarmaktır (hükmü ispat değil, ızhâr eder)." },
+      { term: "İstihsan", def: "Daha kuvvetli bir gerekçeyle (nass, icmâ, zaruret veya hafî kıyas) zâhir kıyastan/genel kuraldan ayrılmaktır." }
+    ];
+
+    const termsList = document.getElementById("termsList");
+    const termSearch = document.getElementById("termSearch");
+
+    function renderTerms(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = terms.filter(
+        item => item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)
+      );
+      termsList.innerHTML = filtered.map(item => `
+        <div class="card" style="margin-bottom:0;">
+          <h3>${item.term}</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">${item.def}</p>
+        </div>
+      `).join("") || `<p>Aramayla eşleşen terim bulunamadı.</p>`;
+    }
+
+    termSearch.addEventListener("input", e => renderTerms(e.target.value));
+    renderTerms();
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll("section.panel");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Night / Day theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isNight = html.getAttribute("data-theme") === "night";
+      html.setAttribute("data-theme", isNight ? "day" : "night");
+      themeToggle.textContent = isNight ? "Gece Modu" : "Gündüz Modu";
+    });
+  </script>
+</body>
+</html>
